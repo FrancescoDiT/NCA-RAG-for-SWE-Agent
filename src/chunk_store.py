@@ -5,8 +5,6 @@ from pathlib import Path
 from typing import Optional, List, Union
 
 from chunking import Chunk
-from constants import DEFAULT_CHUNKS_FILENAME
-
 
 class ChunkStore:
     """
@@ -27,22 +25,18 @@ class ChunkStore:
         assert cls._instance is not None
         return cls._instance
 
-    def __init__(self, filename: str = DEFAULT_CHUNKS_FILENAME):
+    def __init__(self):
         """
         Initialize the ChunkStore singleton instance once.
-
-        Args:
-            filename: Target filename for storing serialized chunks.
-        """
+  """
         if getattr(self, "_initialized", False):
             return
 
-        self.filename = filename
         self._chunks_cache: Optional[List[Chunk]] = None
         self._cache_lock = threading.Lock()
         self._initialized = True
 
-    def store(self, chunks: List[Chunk], cache_dir: Union[str, Path]) -> Path:
+    def store(self, chunks: List[Chunk], target_file: Path) -> Path:
         """
         Serialize and persist a list of chunks into cache_dir (called during setup()).
 
@@ -53,9 +47,7 @@ class ChunkStore:
         Returns:
             The Path to the written file.
         """
-        target_dir = Path(cache_dir)
-        target_dir.mkdir(parents=True, exist_ok=True)
-        target_file = target_dir / self.filename
+        target_file.parent.mkdir(parents=True, exist_ok=True)
 
         # Convert chunks to dictionaries for portability and pickle compatibility
         serialized_data = [asdict(c) if is_dataclass(c) else c for c in chunks]
@@ -68,13 +60,13 @@ class ChunkStore:
 
         return target_file
 
-    def load(self, cache_dir: Union[str, Path], force_reload: bool = False) -> List[Chunk]:
+    def load(self, target_file: Path, force_reload: bool = False) -> List[Chunk]:
         """
         Load persisted chunks from disk (called during solve()).
         Returns in-memory cached chunks if already loaded in the active process.
 
         Args:
-            cache_dir: Directory where chunks.pkl is stored.
+            target_file: Path to the file containing the serialized chunks.
             force_reload: If True, forces re-reading the file from disk.
 
         Returns:
@@ -87,7 +79,6 @@ class ChunkStore:
             if self._chunks_cache is not None and not force_reload:
                 return self._chunks_cache
 
-            target_file = Path(cache_dir) / self.filename
             if not target_file.is_file():
                 raise FileNotFoundError(
                     f"Chunk file not found at {target_file}. "

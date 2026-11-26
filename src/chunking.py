@@ -10,9 +10,7 @@ class Chunk:
     """Represents a discrete semantic chunk of a rule document."""
     chunk_id: str
     doc_id: str
-    company: str
-    title: str
-    language: str
+    tags: List[str]
     text: str
 
 
@@ -75,9 +73,7 @@ class RegexChunker(ChunkingStrategy):
 
         for doc in doc_list:
             doc_id = doc["doc_id"]
-            company = doc["company"]
-            title = doc["title"]
-            language = doc["language"]
+            tags: List[str] = doc.get("tags", [])
             raw_text = doc["text"]
 
             sections = self.regex.split(raw_text)
@@ -90,9 +86,7 @@ class RegexChunker(ChunkingStrategy):
                 chunks.append(Chunk(
                     chunk_id=f"{doc_id}_{idx}",
                     doc_id=doc_id,
-                    company=company,
-                    title=title,
-                    language=language,
+                    tags=tags,
                     text=sec_text
                 ))
 
