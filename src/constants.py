@@ -19,7 +19,7 @@ DEFAULT_CHUNKS_FILENAME = OUTPUT_DIR / "chunks.pkl"
 
 DOCUMENTS: List[Dict[str, Any]] = [
     {"doc_id": "1",
-     "tags": ["sepgrep"],
+     "tags": ["semgrep"],
      "text": SEMGREP_CLIDOCS_FILE.read_text(encoding="utf-8")},
     {"doc_id": "2",
      "tags": ["ruff", "check"],
