@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BUNDLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-
-if [[ -x "$BUNDLE_DIR/.venv/bin/python" ]] && "$BUNDLE_DIR/.venv/bin/python" -c "import typer, rank_bm25" >/dev/null 2>&1; then
-  PYTHON_BIN="$BUNDLE_DIR/.venv/bin/python"
-else
-  PYTHON_BIN="python3"
-fi
-
-exec "$PYTHON_BIN" "$BUNDLE_DIR/src/rag_tool.py" "$@"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$SCRIPT_DIR/../src/rag_tool.py" "$@"
