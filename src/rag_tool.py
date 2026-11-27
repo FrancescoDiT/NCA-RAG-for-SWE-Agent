@@ -9,10 +9,6 @@ from typing import List, Optional, Tuple
 
 import typer
 
-SRC_DIR = Path(__file__).resolve().parent
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
-
 from chunk_store import ChunkStore
 from chunking import Chunk, MarkdownHeaderChunker
 from constants import DEFAULT_CHUNKS_FILENAME, DOCUMENTS
