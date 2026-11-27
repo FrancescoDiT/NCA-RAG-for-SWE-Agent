@@ -4,3 +4,4 @@ python.version
 .venv
 .idea
 output
+*/__pycache__
