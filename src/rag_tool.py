@@ -2,6 +2,7 @@
 """Typer-based RAG documentation retrieval CLI optimized for LLM/SWE-agent usage."""
 
 import json
+import shlex
 import sys
 from collections import Counter
 from pathlib import Path
@@ -28,6 +29,43 @@ app = typer.Typer(
     pretty_exceptions_enable=False,
     rich_markup_mode=None,
 )
+
+
+VALUE_OPTIONS = {"--tags", "-t", "--top-k", "-k", "--query", "-q"}
+FLAG_OPTIONS = {"--json", "--list-tags", "--help", "-h"}
+
+
+def normalize_argv(args: List[str]) -> List[str]:
+    """Make the CLI robust to how SWE-agent passes arguments.
+
+    SWE-agent hands the whole argument string over as ONE quoted argument, e.g.
+    `rag_tool '"sarif output" --tags semgrep'`. Without this, `--tags`/`--top-k` were
+    silently ignored and ended up as query words. A single argument is shell-split; then
+    all non-option words are joined into one query. Tokens that are not rag_tool options
+    (e.g. a Semgrep flag like `--sarif` being looked up) stay part of the query.
+    """
+    if len(args) == 1:
+        try:
+            args = shlex.split(args[0])
+        except ValueError:
+            return args
+    words: List[str] = []
+    options: List[str] = []
+    i = 0
+    while i < len(args):
+        arg = args[i]
+        name = arg.split("=", 1)[0]
+        if arg in VALUE_OPTIONS and i + 1 < len(args):
+            options += [arg, args[i + 1]]
+            i += 2
+            continue
+        if arg in FLAG_OPTIONS or (name in VALUE_OPTIONS and "=" in arg):
+            options.append(arg)
+        else:
+            words.append(arg)
+        i += 1
+    # `--` ends option parsing, so a query that starts with a dash is still a query.
+    return options + (["--", " ".join(words)] if words else [])
 
 
 def _load_chunks() -> List[Chunk]:
@@ -220,4 +258,5 @@ def main(
 
 
 if __name__ == "__main__":
+    sys.argv = sys.argv[:1] + normalize_argv(sys.argv[1:])
     app()
