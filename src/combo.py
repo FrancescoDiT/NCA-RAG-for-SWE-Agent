@@ -12,8 +12,8 @@ CLI:
 import os
 import sys
 
-ACTIVE_CHUNKER = "mdh23"
-ACTIVE_RETRIEVER = "bm25"
+ACTIVE_CHUNKER = "mdh23ctx"
+ACTIVE_RETRIEVER = "hybrid"
 
 # Retrievers that need the dense model and precomputed embeddings (stdlib-only module).
 DENSE_RETRIEVERS = frozenset({"hybrid"})
