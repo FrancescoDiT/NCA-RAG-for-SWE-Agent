@@ -78,6 +78,14 @@ def get_retriever(chunks: List[Chunk], name: Optional[str] = None,
     if name == "bm25code":
         return CodeAwareBM25Strategy(chunks)
     assert name in DENSE_RETRIEVERS
-    embeddings = load_embeddings(chunker)
-    model = load_dense_model(str(FASTEMBED_CACHE_DIR), local_only=True)
-    return HybridRRFStrategy(chunks, embeddings=embeddings, model=model)
+    chunker = chunker or active_chunker()
+    if chunker not in _EMBEDDINGS:
+        _EMBEDDINGS[chunker] = load_embeddings(chunker)
+    if "model" not in _DENSE_MODEL:
+        _DENSE_MODEL["model"] = load_dense_model(str(FASTEMBED_CACHE_DIR), local_only=True)
+    return HybridRRFStrategy(chunks, embeddings=_EMBEDDINGS[chunker], model=_DENSE_MODEL["model"])
+
+
+# Per-process caches (one rag_tool call loads each once; the offline eval reuses them).
+_EMBEDDINGS: Dict[str, Dict[str, object]] = {}
+_DENSE_MODEL: Dict[str, object] = {}
