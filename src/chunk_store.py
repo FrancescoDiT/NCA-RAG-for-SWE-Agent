@@ -2,7 +2,7 @@ import pickle
 import threading
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
-from typing import Optional, List, Union
+from typing import Dict, Optional, List, Union
 
 from chunking import Chunk
 
@@ -32,7 +32,8 @@ class ChunkStore:
         if getattr(self, "_initialized", False):
             return
 
-        self._chunks_cache: Optional[List[Chunk]] = None
+        # In-memory cache keyed by chunk file, so several chunkers can share one process.
+        self._chunks_cache: Dict[Path, List[Chunk]] = {}
         self._cache_lock = threading.Lock()
         self._initialized = True
 
@@ -56,7 +57,7 @@ class ChunkStore:
             pickle.dump(serialized_data, f, protocol=pickle.HIGHEST_PROTOCOL)
 
         with self._cache_lock:
-            self._chunks_cache = list(chunks)
+            self._chunks_cache[Path(target_file)] = list(chunks)
 
         return target_file
 
@@ -76,8 +77,9 @@ class ChunkStore:
             FileNotFoundError: If the chunk file does not exist in cache_dir.
         """
         with self._cache_lock:
-            if self._chunks_cache is not None and not force_reload:
-                return self._chunks_cache
+            target_file = Path(target_file)
+            if target_file in self._chunks_cache and not force_reload:
+                return self._chunks_cache[target_file]
 
             if not target_file.is_file():
                 raise FileNotFoundError(
@@ -90,11 +92,10 @@ class ChunkStore:
 
             # Reconstruct Chunk dataclass instances
             chunks = [Chunk(**item) if isinstance(item, dict) else item for item in data]
-            self._chunks_cache = chunks
-            assert self._chunks_cache is not None
-            return self._chunks_cache
+            self._chunks_cache[target_file] = chunks
+            return chunks
 
     def clear_memory_cache(self) -> None:
         """Clear the in-memory cache of chunks for the current singleton instance."""
         with self._cache_lock:
-            self._chunks_cache = None
+            self._chunks_cache = {}
