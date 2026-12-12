@@ -1,14 +1,14 @@
 {
   "top_k": 3,
-  "n_queries": 26,
+  "n_queries": 32,
   "results": [
     {
       "combo": "mdh23__bm25",
-      "hit@1": 0.846,
-      "hit@3": 0.962,
-      "mrr@3": 0.904,
-      "hit@3_notags": 0.962,
-      "mean_words": 4028.2,
+      "hit@1": 0.875,
+      "hit@3": 0.969,
+      "mrr@3": 0.922,
+      "hit@3_notags": 0.969,
+      "mean_words": 4089.4,
       "over_1500_words": true,
       "queries": [
         {
@@ -348,16 +348,94 @@
             "3_1",
             "3_14"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 753,
+          "top_ids": [
+            "2_2",
+            "2_4",
+            "2_8"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
         }
       ]
     },
     {
       "combo": "mdh23__bm25code",
-      "hit@1": 0.885,
-      "hit@3": 0.962,
-      "mrr@3": 0.923,
-      "hit@3_notags": 0.962,
-      "mean_words": 4025.1,
+      "hit@1": 0.906,
+      "hit@3": 0.969,
+      "mrr@3": 0.938,
+      "hit@3_notags": 0.969,
+      "mean_words": 4086.9,
       "over_1500_words": true,
       "queries": [
         {
@@ -697,16 +775,94 @@
             "3_1",
             "3_0"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 753,
+          "top_ids": [
+            "2_2",
+            "2_4",
+            "2_8"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_5"
+          ]
         }
       ]
     },
     {
       "combo": "mdh23__hybrid",
-      "hit@1": 0.731,
+      "hit@1": 0.781,
       "hit@3": 1.0,
-      "mrr@3": 0.859,
-      "hit@3_notags": 0.692,
-      "mean_words": 4082.8,
+      "mrr@3": 0.885,
+      "hit@3_notags": 0.75,
+      "mean_words": 4136.1,
       "over_1500_words": true,
       "queries": [
         {
@@ -1046,16 +1202,94 @@
             "3_1",
             "3_6"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7062,
+          "top_ids": [
+            "1_2",
+            "1_1",
+            "1_4"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 958,
+          "top_ids": [
+            "2_2",
+            "2_8",
+            "2_3"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_1"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 1894,
+          "top_ids": [
+            "2_4",
+            "2_2",
+            "2_11"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 7196,
+          "top_ids": [
+            "1_2",
+            "1_5",
+            "1_1"
+          ]
         }
       ]
     },
     {
       "combo": "mdh23ctx__bm25",
-      "hit@1": 0.692,
-      "hit@3": 0.769,
-      "mrr@3": 0.724,
-      "hit@3_notags": 0.846,
-      "mean_words": 725.2,
+      "hit@1": 0.719,
+      "hit@3": 0.812,
+      "mrr@3": 0.76,
+      "hit@3_notags": 0.875,
+      "mean_words": 727.2,
       "over_1500_words": false,
       "queries": [
         {
@@ -1395,16 +1629,94 @@
             "3_1",
             "3_19"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 923,
+          "top_ids": [
+            "1_27",
+            "1_7",
+            "1_21"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 592,
+          "top_ids": [
+            "2_3",
+            "2_21",
+            "2_2"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 767,
+          "top_ids": [
+            "1_12",
+            "1_1",
+            "1_3"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 771,
+          "top_ids": [
+            "1_12",
+            "1_1",
+            "1_22"
+          ]
         }
       ]
     },
     {
       "combo": "mdh23ctx__bm25code",
-      "hit@1": 0.731,
-      "hit@3": 0.808,
-      "mrr@3": 0.763,
-      "hit@3_notags": 0.885,
-      "mean_words": 711.8,
+      "hit@1": 0.75,
+      "hit@3": 0.844,
+      "mrr@3": 0.792,
+      "hit@3_notags": 0.906,
+      "mean_words": 716.0,
       "over_1500_words": false,
       "queries": [
         {
@@ -1744,16 +2056,94 @@
             "3_1",
             "3_0"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 793,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_19"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 923,
+          "top_ids": [
+            "1_27",
+            "1_21",
+            "1_7"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 359,
+          "top_ids": [
+            "2_3",
+            "2_21",
+            "2_10"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 767,
+          "top_ids": [
+            "1_12",
+            "1_1",
+            "1_3"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 793,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_19"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 771,
+          "top_ids": [
+            "1_12",
+            "1_1",
+            "1_22"
+          ]
         }
       ]
     },
     {
       "combo": "mdh23ctx__hybrid",
-      "hit@1": 0.808,
-      "hit@3": 0.885,
-      "mrr@3": 0.84,
-      "hit@3_notags": 0.846,
-      "mean_words": 770.4,
+      "hit@1": 0.812,
+      "hit@3": 0.906,
+      "mrr@3": 0.854,
+      "hit@3_notags": 0.844,
+      "mean_words": 773.4,
       "over_1500_words": false,
       "queries": [
         {
@@ -2093,16 +2483,94 @@
             "3_7",
             "3_5"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 926,
+          "top_ids": [
+            "1_7",
+            "1_21",
+            "1_15"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 592,
+          "top_ids": [
+            "2_3",
+            "2_2",
+            "2_21"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 917,
+          "top_ids": [
+            "1_12",
+            "1_9",
+            "1_28"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_2",
+            "2_6",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 2,
+          "rank_notags": 0,
+          "words": 922,
+          "top_ids": [
+            "1_21",
+            "1_9",
+            "1_15"
+          ]
         }
       ]
     },
     {
       "combo": "clidoc__bm25",
-      "hit@1": 0.731,
-      "hit@3": 0.846,
-      "mrr@3": 0.788,
-      "hit@3_notags": 0.808,
-      "mean_words": 351.0,
+      "hit@1": 0.75,
+      "hit@3": 0.844,
+      "mrr@3": 0.797,
+      "hit@3_notags": 0.812,
+      "mean_words": 352.2,
       "over_1500_words": false,
       "queries": [
         {
@@ -2442,16 +2910,94 @@
             "3_1",
             "3_19"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 54,
+          "top_ids": [
+            "1_42",
+            "1_43",
+            "1_114"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 592,
+          "top_ids": [
+            "2_3",
+            "2_21",
+            "2_2"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 67,
+          "top_ids": [
+            "1_85",
+            "1_42",
+            "1_43"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 67,
+          "top_ids": [
+            "1_42",
+            "1_43",
+            "1_85"
+          ]
         }
       ]
     },
     {
       "combo": "clidoc__bm25code",
-      "hit@1": 0.769,
-      "hit@3": 0.885,
-      "mrr@3": 0.827,
-      "hit@3_notags": 0.846,
-      "mean_words": 334.7,
+      "hit@1": 0.75,
+      "hit@3": 0.875,
+      "mrr@3": 0.812,
+      "hit@3_notags": 0.844,
+      "mean_words": 331.2,
       "over_1500_words": false,
       "queries": [
         {
@@ -2791,16 +3337,94 @@
             "3_1",
             "3_0"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 40,
+          "top_ids": [
+            "1_43",
+            "1_42",
+            "1_149"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 359,
+          "top_ids": [
+            "2_3",
+            "2_21",
+            "2_10"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 67,
+          "top_ids": [
+            "1_85",
+            "1_42",
+            "1_43"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_2",
+            "2_3"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 67,
+          "top_ids": [
+            "1_85",
+            "1_43",
+            "1_42"
+          ]
         }
       ]
     },
     {
       "combo": "clidoc__hybrid",
-      "hit@1": 0.731,
-      "hit@3": 0.962,
-      "mrr@3": 0.833,
-      "hit@3_notags": 0.846,
-      "mean_words": 386.9,
+      "hit@1": 0.688,
+      "hit@3": 0.906,
+      "mrr@3": 0.786,
+      "hit@3_notags": 0.812,
+      "mean_words": 379.2,
       "over_1500_words": false,
       "queries": [
         {
@@ -3140,16 +3764,94 @@
             "3_7",
             "3_5"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_6",
+            "2_3",
+            "2_2"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 2,
+          "rank_notags": 2,
+          "words": 40,
+          "top_ids": [
+            "1_43",
+            "1_42",
+            "1_149"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 592,
+          "top_ids": [
+            "2_3",
+            "2_2",
+            "2_21"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 40,
+          "top_ids": [
+            "1_42",
+            "1_43",
+            "1_158"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 681,
+          "top_ids": [
+            "2_3",
+            "2_2",
+            "2_6"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 40,
+          "top_ids": [
+            "1_43",
+            "1_42",
+            "1_149"
+          ]
         }
       ]
     },
     {
       "combo": "win300__bm25",
-      "hit@1": 0.692,
-      "hit@3": 0.846,
-      "mrr@3": 0.744,
-      "hit@3_notags": 0.846,
-      "mean_words": 876.2,
+      "hit@1": 0.719,
+      "hit@3": 0.875,
+      "mrr@3": 0.771,
+      "hit@3_notags": 0.875,
+      "mean_words": 875.6,
       "over_1500_words": false,
       "queries": [
         {
@@ -3489,16 +4191,94 @@
             "3_w8",
             "3_w0"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "2_w4",
+            "2_w0",
+            "2_w15"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 889,
+          "top_ids": [
+            "1_w27",
+            "1_w7",
+            "1_w21"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 893,
+          "top_ids": [
+            "2_w0",
+            "2_w15",
+            "2_w2"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 838,
+          "top_ids": [
+            "1_w12",
+            "1_w0",
+            "1_w11"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "2_w4",
+            "2_w15",
+            "2_w0"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 838,
+          "top_ids": [
+            "1_w12",
+            "1_w11",
+            "1_w0"
+          ]
         }
       ]
     },
     {
       "combo": "win300__bm25code",
-      "hit@1": 0.654,
-      "hit@3": 0.923,
-      "mrr@3": 0.763,
-      "hit@3_notags": 0.846,
-      "mean_words": 877.3,
+      "hit@1": 0.688,
+      "hit@3": 0.938,
+      "mrr@3": 0.786,
+      "hit@3_notags": 0.875,
+      "mean_words": 876.6,
       "over_1500_words": false,
       "queries": [
         {
@@ -3838,16 +4618,94 @@
             "3_w8",
             "3_w0"
           ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "2_w4",
+            "2_w0",
+            "2_w15"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 889,
+          "top_ids": [
+            "1_w7",
+            "1_w21",
+            "1_w27"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 893,
+          "top_ids": [
+            "2_w0",
+            "2_w15",
+            "2_w2"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 838,
+          "top_ids": [
+            "1_w12",
+            "1_w0",
+            "1_w11"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 891,
+          "top_ids": [
+            "2_w4",
+            "2_w0",
+            "2_w15"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 838,
+          "top_ids": [
+            "1_w12",
+            "1_w11",
+            "1_w0"
+          ]
         }
       ]
     },
     {
       "combo": "win300__hybrid",
-      "hit@1": 0.769,
-      "hit@3": 0.962,
-      "mrr@3": 0.859,
-      "hit@3_notags": 0.885,
-      "mean_words": 874.6,
+      "hit@1": 0.75,
+      "hit@3": 0.938,
+      "mrr@3": 0.833,
+      "hit@3_notags": 0.875,
+      "mean_words": 877.4,
       "over_1500_words": false,
       "queries": [
         {
@@ -4186,6 +5044,84 @@
             "3_w8",
             "3_w7",
             "3_w1"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 895,
+          "top_ids": [
+            "2_w4",
+            "2_w1",
+            "2_w2"
+          ]
+        },
+        {
+          "query": "scan config json output",
+          "tool": "semgrep",
+          "expect": "--json",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 888,
+          "top_ids": [
+            "1_w7",
+            "1_w18",
+            "1_w28"
+          ]
+        },
+        {
+          "query": "ruff check select rules configuration",
+          "tool": "ruff check",
+          "expect": "lint.select",
+          "rank": 1,
+          "rank_notags": 2,
+          "words": 895,
+          "top_ids": [
+            "2_w0",
+            "2_w2",
+            "2_w1"
+          ]
+        },
+        {
+          "query": "semgrep scan config json severity usage",
+          "tool": "semgrep",
+          "expect": "--severity",
+          "rank": 3,
+          "rank_notags": 2,
+          "words": 884,
+          "top_ids": [
+            "1_w2",
+            "1_w16",
+            "1_w12"
+          ]
+        },
+        {
+          "query": "select and ignore rule codes configuration",
+          "tool": "ruff check",
+          "expect": "lint.ignore",
+          "rank": 1,
+          "rank_notags": 1,
+          "words": 895,
+          "top_ids": [
+            "2_w4",
+            "2_w1",
+            "2_w2"
+          ]
+        },
+        {
+          "query": "scan config severity json output usage",
+          "tool": "semgrep",
+          "expect": "--config",
+          "rank": 0,
+          "rank_notags": 0,
+          "words": 880,
+          "top_ids": [
+            "1_w7",
+            "1_w21",
+            "1_w12"
           ]
         }
       ]

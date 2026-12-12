@@ -247,6 +247,63 @@
       "query": "exit codes",
       "expect": "Exit codes",
       "source": "seed"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "select and ignore rule codes",
+      "expect": "lint.ignore",
+      "source": "trial"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "scan config json output",
+      "expect": "--json",
+      "source": "trial"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "ruff check select rules configuration",
+      "expect": "lint.select",
+      "source": "trial"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "semgrep scan config json severity usage",
+      "expect": "--severity",
+      "source": "trial"
+    },
+    {
+      "tool": "ruff check",
+      "tags": [
+        "ruff",
+        "check"
+      ],
+      "query": "select and ignore rule codes configuration",
+      "expect": "lint.ignore",
+      "source": "trial"
+    },
+    {
+      "tool": "semgrep",
+      "tags": [
+        "semgrep"
+      ],
+      "query": "scan config severity json output usage",
+      "expect": "--config",
+      "source": "trial"
     }
   ]
 }
