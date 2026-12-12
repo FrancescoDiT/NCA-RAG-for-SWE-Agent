@@ -12,7 +12,7 @@ CLI:
 import os
 import sys
 
-ACTIVE_CHUNKER = "mdh23"
+ACTIVE_CHUNKER = "mdh23ctx"
 ACTIVE_RETRIEVER = "bm25"
 
 # Retrievers that need the dense model and precomputed embeddings (stdlib-only module).
