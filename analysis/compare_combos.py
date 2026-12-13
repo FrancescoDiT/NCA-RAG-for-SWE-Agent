@@ -4,12 +4,13 @@
 Usage (server):
   python3 analysis/compare_combos.py ~/NCA/SWE-agent/trajectories/qwen-3-8-flash-oneprovider-doc-test-3__* \
       [--gold ~/NCA/lint-work/gold/quality/patch_quality.json] \
-      [--offline ~/NCA/lint-work/retrieval_eval.json] [--out <trajectories>/_comparison]
+      [--offline ~/NCA/lint-work/retrieval_eval.json] [--out <trajectories>/_comparison] [--suffix r2]
 
 Writes combo_comparison.md and combo_comparison.csv.
 
-Ranking (1 = best), over the 3 issues, among valid combo runs (the trial and __r2 repeats are
-shown but not ranked):
+Ranking (1 = best), over the 3 issues, among valid combo runs with the chosen --suffix (default:
+none; the trial and runs with another suffix are shown but not ranked). A run is invalid when more
+than 30% of its model calls came back without a tool call (provider format errors).
   R_tools    rag_first count desc, lint_usage_errors asc, wrong_loop_max (summed) asc,
              lint_first_try_ok (pooled) desc
   R_beauty   ruff_new + semgrep_new + format_lines (summed) asc, ruff_new_strict asc,
@@ -77,12 +78,19 @@ def beauty_of(q: Optional[Dict[str, Any]]) -> float:
     return INF if any(p is None for p in parts) else float(sum(parts))
 
 
-def summarize(run: Path, offline: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+MAX_REQUERY_PCT = 30.0
+
+
+def requery_count(run: Path) -> int:
+    return sum(log.read_text(errors="replace").count("Requerying model") for log in run.glob("*/*.info.log"))
+
+
+def summarize(run: Path, offline: Dict[str, Dict[str, Any]], suffix: str = "") -> Dict[str, Any]:
     name = run.name[len(PREFIX):] if run.name.startswith(PREFIX) else run.name
     meta = read_meta(run)
     combo = meta.get("combo", name)
     is_trial = name.startswith("trial")
-    is_repeat = bool(meta.get("suffix"))
+    is_repeat = meta.get("suffix", "") != suffix
     traj = analyze_run(run)["instances"]
     quality = load_quality(run / "quality" / "patch_quality.json")
     resolved = read_resolved(run)
@@ -96,6 +104,10 @@ def summarize(run: Path, offline: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
         problems.append(f"rag_errors={sum(t['rag_errors'] for t in traj)}")
     if prewarm_failed(run):
         problems.append("rag_tool prewarm FAILED in logs")
+    api_calls = sum(t.get("api_calls", 0) for t in traj)
+    requery_pct = round(100.0 * requery_count(run) / api_calls, 1) if api_calls else None
+    if requery_pct is not None and requery_pct > MAX_REQUERY_PCT:
+        problems.append(f"{requery_pct:g}% of model calls without a tool call (provider)")
 
     lint_calls = sum(t["lint_calls"] for t in traj)
     usage = sum(t["lint_usage_errors"] for t in traj)
@@ -120,6 +132,7 @@ def summarize(run: Path, offline: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
     return {
         "run": name, "combo": combo, "trial": is_trial, "repeat": is_repeat,
         "commit": meta.get("commit", "")[:8], "valid": not problems, "problems": "; ".join(problems),
+        "requery_pct": requery_pct,
         "rag_first": sum(t["rag_first"] for t in traj),
         "rag_first_strict": sum(t["rag_first_strict"] for t in traj),
         "rag_calls": sum(t["rag_calls"] for t in traj),
@@ -190,7 +203,7 @@ def fmt(v: Any) -> str:
 COLS = ["run", "valid", "R_total", "R_tools", "R_beauty", "R_resolved", "rag_first", "lint_usage_errors",
         "wrong_loop_max", "lint_first_try_ok", "beauty", "ruff_new", "semgrep_new", "format_lines",
         "ruff_new_strict", "final_ruff_clean", "resolved", "submitted", "flag_grounding", "rag_words",
-        "rag_calls", "lint_timeouts", "cost", "offline_hit3", "offline_mean_words", "commit", "problems"]
+        "rag_calls", "lint_timeouts", "requery_pct", "cost", "offline_hit3", "offline_mean_words", "commit", "problems"]
 DELTA_COLS = ["rag_first", "lint_usage_errors", "wrong_loop_max", "beauty", "ruff_new", "resolved", "cost"]
 
 
@@ -200,13 +213,14 @@ def main() -> int:
     ap.add_argument("--gold", type=Path, default=Path.home() / "NCA/lint-work/gold/quality/patch_quality.json")
     ap.add_argument("--offline", type=Path, default=Path.home() / "NCA/lint-work/retrieval_eval.json")
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--suffix", default="", help="rank the runs with this combo_meta suffix (e.g. r2)")
     args = ap.parse_args()
 
     runs = [r for r in args.runs if r.is_dir() and list(r.glob("*/*.traj"))]
     offline = {}
     if args.offline.is_file():
         offline = {r["combo"]: r for r in json.loads(args.offline.read_text())["results"]}
-    rows = [summarize(r, offline) for r in runs]
+    rows = [summarize(r, offline, args.suffix) for r in runs]
     winner = rank(rows)
     rows.sort(key=lambda r: (r["trial"], r.get("R_total", INF), r["run"]))
 
@@ -232,7 +246,7 @@ def main() -> int:
             md += [f"⚠ GUARD: the winner resolves fewer issues than {BASELINE}; ask before declaring it.", ""]
         second = [r for r in rows if "R_total" in r and r is not winner]
         if second and min(r["R_total"] for r in second) - winner["R_total"] <= 1:
-            md += ["⚠ The top two are within 1 rank point: consider a repeat (__r2).", ""]
+            md += ["⚠ The top two are within 1 rank point: consider a repeat.", ""]
     md += ["## All runs", "", "| " + " | ".join(COLS) + " |", "|" + "---|" * len(COLS)]
     md += ["| " + " | ".join(fmt(r.get(c)) for c in COLS) + " |" for r in rows]
     if gold:

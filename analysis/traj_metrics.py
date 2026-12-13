@@ -20,7 +20,17 @@ from typing import Any, Dict, List, Optional
 LINT_TOOLS = ("semgrep", "ruff")
 TOOLS = ("rag_tool",) + LINT_TOOLS
 
-RAG_ERROR_RE = re.compile(r"Traceback|Error:|No chunks found")
+# A rag_tool call failed when its own result header is missing, it found nothing, or the traceback
+# is rag_tool's. (The docs themselves contain "Traceback" and "Error:" examples, so those words alone
+# do not mean a failure.)
+RAG_RESULT_RE = re.compile(r"^Returned: \d+ chunk", re.M)
+RAG_OWN_ERROR_RE = re.compile(r'No chunks found|File "[^"]*rag_tool[^"]*", line \d+|rag_tool(?:\.py)?: error:')
+
+
+def rag_failed(obs: str, n_calls: int) -> bool:
+    if RAG_OWN_ERROR_RE.search(obs):
+        return True
+    return len(RAG_RESULT_RE.findall(obs)) < n_calls
 USAGE_ERROR_RE = re.compile(
     r"unknown option|unexpected argument|unrecognized|invalid value|No such option|Usage:|Try .*--help",
     re.IGNORECASE,
@@ -133,7 +143,7 @@ def analyze_traj(path: Path) -> Dict[str, Any]:
             if first[tool] is None:
                 first[tool] = idx
         if "rag_tool" in tools_here:
-            if RAG_ERROR_RE.search(obs):
+            if rag_failed(obs, sum(1 for inv in invs if inv[0] == "rag_tool")):
                 rag_errors += 1
             rag_words.append(len(obs.split()))
             for inv in invs:
