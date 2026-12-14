@@ -33,4 +33,3 @@ The default is `mdh23` + `bm25code`.
   `hybrid` (RRF of `bm25code` and fastembed `BAAI/bge-small-en-v1.5`; `install.sh` gives it its own Python).
 - `analysis/` holds the scripts of the combo experiment (`run_combo.sh`, `traj_metrics.py`,
   `patch_quality.py`, `compare_combos.py`, `retrieval_eval.py`).
-\n
