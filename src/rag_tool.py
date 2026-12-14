@@ -2,6 +2,7 @@
 """Typer-based RAG documentation retrieval CLI optimized for LLM/SWE-agent usage."""
 
 import json
+import shlex
 import sys
 from collections import Counter
 from pathlib import Path
@@ -9,16 +10,15 @@ from typing import List, Optional, Tuple
 
 import typer
 
-from chunk_store import ChunkStore
-from chunking import Chunk, MarkdownHeaderChunker
-from constants import DEFAULT_CHUNKS_FILENAME, DOCUMENTS
-from retrieval import BM25Strategy, RetrieverStrategy
+from chunking import Chunk
+from registry import get_retriever, load_chunks
+from retrieval import RetrieverStrategy
 
 app = typer.Typer(
     name="rag_tool",
     help=(
         "Retrieve relevant sections from indexed CLI documentation "
-        "(Semgrep CLI, Ruff linter, Ruff formatter) using BM25.\n\n"
+        "(Semgrep CLI, Ruff linter, Ruff formatter) using a search index.\n\n"
         "Examples:\n"
         "  rag_tool --list-tags\n"
         '  rag_tool "sarif output format" --tags semgrep\n'
@@ -31,15 +31,46 @@ app = typer.Typer(
 )
 
 
+VALUE_OPTIONS = {"--tags", "-t", "--top-k", "-k", "--query", "-q"}
+FLAG_OPTIONS = {"--json", "--list-tags", "--help", "-h"}
+
+
+def normalize_argv(args: List[str]) -> List[str]:
+    """Make the CLI robust to how SWE-agent passes arguments.
+
+    SWE-agent hands the whole argument string over as ONE quoted argument, e.g.
+    `rag_tool '"sarif output" --tags semgrep'`. Without this, `--tags`/`--top-k` were
+    silently ignored and ended up as query words. A single argument is shell-split; then
+    all non-option words are joined into one query. Tokens that are not rag_tool options
+    (e.g. a Semgrep flag like `--sarif` being looked up) stay part of the query.
+    """
+    if len(args) == 1:
+        try:
+            args = shlex.split(args[0])
+        except ValueError:
+            return args
+    words: List[str] = []
+    options: List[str] = []
+    i = 0
+    while i < len(args):
+        arg = args[i]
+        name = arg.split("=", 1)[0]
+        if arg in VALUE_OPTIONS and i + 1 < len(args):
+            options += [arg, args[i + 1]]
+            i += 2
+            continue
+        if arg in FLAG_OPTIONS or (name in VALUE_OPTIONS and "=" in arg):
+            options.append(arg)
+        else:
+            words.append(arg)
+        i += 1
+    # `--` ends option parsing, so a query that starts with a dash is still a query.
+    return options + (["--", " ".join(words)] if words else [])
+
+
 def _load_chunks() -> List[Chunk]:
-    """Load persisted chunks from disk, building them on-the-fly if missing."""
-    chunk_store = ChunkStore()
-    try:
-        return chunk_store.load(DEFAULT_CHUNKS_FILENAME)
-    except FileNotFoundError:
-        chunks = MarkdownHeaderChunker().chunk(DOCUMENTS)
-        chunk_store.store(chunks, DEFAULT_CHUNKS_FILENAME)
-        return chunks
+    """Load the active chunker's persisted chunks, building them on-the-fly if missing."""
+    return load_chunks()
 
 
 def _parse_tags(raw_tags: Optional[List[str]]) -> List[str]:
@@ -113,7 +144,7 @@ def _format_json_results(
 def main(
     query: Optional[str] = typer.Argument(
         None,
-        help="Search query for BM25 documentation retrieval.",
+        help="Search query for documentation retrieval.",
     ),
     query_opt: Optional[str] = typer.Option(
         None,
@@ -150,7 +181,7 @@ def main(
         help="Output results in JSON format.",
     ),
 ) -> None:
-    """Search indexed Semgrep and Ruff documentation chunks using BM25."""
+    """Search indexed Semgrep and Ruff documentation chunks using a search index."""
     all_chunks = _load_chunks()
 
     if list_tags:
@@ -213,7 +244,7 @@ def main(
         )
         raise typer.Exit(code=1)
 
-    retriever: RetrieverStrategy = BM25Strategy(filtered_chunks)
+    retriever: RetrieverStrategy = get_retriever(filtered_chunks)
     relevant_chunks: List[Chunk] = retriever.retrieve(
         effective_query, top_k=min(top_k, len(filtered_chunks))
     )
@@ -227,4 +258,5 @@ def main(
 
 
 if __name__ == "__main__":
+    sys.argv = sys.argv[:1] + normalize_argv(sys.argv[1:])
     app()

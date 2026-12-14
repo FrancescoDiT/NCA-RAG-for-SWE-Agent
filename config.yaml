@@ -3,7 +3,7 @@ tools:
     signature: "rag_tool <rag_tool_arguments>"
     docstring: >-
       Query indexed CLI documentation (Semgrep CLI, Ruff linter, and Ruff formatter)
-      using BM25 retrieval.
+      using a search index.
 
       Pass valid `rag_tool` CLI arguments after `rag_tool`. Provide a search query
       and optionally filter by tags (`--tags` / `-t`), adjust the result count
