@@ -24,6 +24,8 @@ TOOLS = ("rag_tool",) + LINT_TOOLS
 # is rag_tool's. (The docs themselves contain "Traceback" and "Error:" examples, so those words alone
 # do not mean a failure.)
 RAG_RESULT_RE = re.compile(r"^Returned: \d+ chunk", re.M)
+# --list-tags and --help print no "Returned:" header.
+RAG_INFO_FLAGS = {"--list-tags", "--help", "-h"}
 RAG_OWN_ERROR_RE = re.compile(r'No chunks found|File "[^"]*rag_tool[^"]*", line \d+|rag_tool(?:\.py)?: error:')
 
 
@@ -143,7 +145,9 @@ def analyze_traj(path: Path) -> Dict[str, Any]:
             if first[tool] is None:
                 first[tool] = idx
         if "rag_tool" in tools_here:
-            if rag_failed(obs, sum(1 for inv in invs if inv[0] == "rag_tool")):
+            searches = [inv for inv in invs if inv[0] == "rag_tool"
+                        and not RAG_INFO_FLAGS.intersection(" ".join(inv[1:]).split())]
+            if rag_failed(obs, len(searches)):
                 rag_errors += 1
             rag_words.append(len(obs.split()))
             for inv in invs:

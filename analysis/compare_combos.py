@@ -59,7 +59,8 @@ def read_resolved(run: Path) -> Optional[set]:
 
 
 def prewarm_failed(run: Path) -> bool:
-    for log in [run / "console.log", *run.glob("*/*.debug.log"), *run.glob("*/*.info.log")]:
+    for log in [run / "console.log", *run.glob("*/*.debug.log"), *run.glob("*/*.info.log"),
+                *run.glob("*/*.trace.log")]:
         if log.is_file() and "rag_tool prewarm FAILED" in log.read_text(errors="replace"):
             return True
     return False
