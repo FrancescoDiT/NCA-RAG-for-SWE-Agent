@@ -21,3 +21,16 @@ Document chunking, persistence, and lexical retrieval (BM25) pipeline for railwa
   - `RetrieverStrategy`: Abstract base class specifying `_tokenize`, `_fit`, and `retrieve`.
   - `BM25Strategy`: Implements lexical retrieval over `Chunk` texts using `BM25Okapi` from `rank_bm25`, tokenizing text into lowercase alphanumeric words (`\w+`) and returning the top-$k$ matching chunks.
 - **`src/main.py`** — Entry point placeholder (`if __name__ == '__main__': pass`).
+
+## Chunking and retrieval strategies
+
+`src/combo.py` picks the active combo (`ACTIVE_CHUNKER`, `ACTIVE_RETRIEVER`); `src/registry.py` builds it.
+The default is `mdh23` + `bm25code`.
+
+- Chunkers: `mdh23` (split Markdown on `##`/`###`), `mdh23ctx` (cleaned, heading-path prefix, 300-word
+  windows), `clidoc` (one card per Semgrep CLI option, keyed Ruff sections), `win300` (300-word sliding windows).
+- Retrievers: `bm25` (BM25Okapi on `\w+`), `bm25code` (code-aware tokens, title/keys field, exact-key bonus),
+  `hybrid` (RRF of `bm25code` and fastembed `BAAI/bge-small-en-v1.5`; `install.sh` gives it its own Python).
+- `analysis/` holds the scripts of the combo experiment (`run_combo.sh`, `traj_metrics.py`,
+  `patch_quality.py`, `compare_combos.py`, `retrieval_eval.py`).
+\n
