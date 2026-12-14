@@ -9,7 +9,8 @@ Usage (server):
 Writes combo_comparison.md and combo_comparison.csv.
 
 Ranking (1 = best), over the 3 issues, among valid combo runs with the chosen --suffix (default:
-none; the trial and runs with another suffix are shown but not ranked). A run is invalid when more
+none; a comma list such as r2,r3 takes, per combo, the run with the last listed suffix that exists).
+The trial and the other runs are shown but not ranked. A run is invalid when more
 than 30% of its model calls came back without a tool call (provider format errors).
   R_tools    rag_first count desc, lint_usage_errors asc, wrong_loop_max (summed) asc,
              lint_first_try_ok (pooled) desc
@@ -86,12 +87,11 @@ def requery_count(run: Path) -> int:
     return sum(log.read_text(errors="replace").count("Requerying model") for log in run.glob("*/*.info.log"))
 
 
-def summarize(run: Path, offline: Dict[str, Dict[str, Any]], suffix: str = "") -> Dict[str, Any]:
+def summarize(run: Path, offline: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
     name = run.name[len(PREFIX):] if run.name.startswith(PREFIX) else run.name
     meta = read_meta(run)
     combo = meta.get("combo", name)
     is_trial = name.startswith("trial")
-    is_repeat = meta.get("suffix", "") != suffix
     traj = analyze_run(run)["instances"]
     quality = load_quality(run / "quality" / "patch_quality.json")
     resolved = read_resolved(run)
@@ -131,7 +131,7 @@ def summarize(run: Path, offline: Dict[str, Dict[str, Any]], suffix: str = "") -
         }
     off = offline.get(combo, {})
     return {
-        "run": name, "combo": combo, "trial": is_trial, "repeat": is_repeat,
+        "run": name, "combo": combo, "trial": is_trial, "suffix": meta.get("suffix", ""), "repeat": True,
         "commit": meta.get("commit", "")[:8], "valid": not problems, "problems": "; ".join(problems),
         "requery_pct": requery_pct,
         "rag_first": sum(t["rag_first"] for t in traj),
@@ -214,14 +214,25 @@ def main() -> int:
     ap.add_argument("--gold", type=Path, default=Path.home() / "NCA/lint-work/gold/quality/patch_quality.json")
     ap.add_argument("--offline", type=Path, default=Path.home() / "NCA/lint-work/retrieval_eval.json")
     ap.add_argument("--out", type=Path, default=None)
-    ap.add_argument("--suffix", default="", help="rank the runs with this combo_meta suffix (e.g. r2)")
+    ap.add_argument("--suffix", default="", help="rank runs with this combo_meta suffix; a comma list "
+                    "(e.g. r2,r3) takes per combo the run with the last listed suffix")
     args = ap.parse_args()
 
     runs = [r for r in args.runs if r.is_dir() and list(r.glob("*/*.traj"))]
     offline = {}
     if args.offline.is_file():
         offline = {r["combo"]: r for r in json.loads(args.offline.read_text())["results"]}
-    rows = [summarize(r, offline, args.suffix) for r in runs]
+    rows = [summarize(r, offline) for r in runs]
+    order = args.suffix.split(",")
+    best: Dict[str, Dict[str, Any]] = {}
+    for r in rows:
+        if r["trial"] or r["suffix"] not in order:
+            continue
+        cur = best.get(r["combo"])
+        if cur is None or order.index(r["suffix"]) > order.index(cur["suffix"]):
+            best[r["combo"]] = r
+    for r in best.values():
+        r["repeat"] = False
     winner = rank(rows)
     rows.sort(key=lambda r: (r["trial"], r.get("R_total", INF), r["run"]))
 
